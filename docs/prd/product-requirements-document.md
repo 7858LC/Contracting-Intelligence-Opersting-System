@@ -326,6 +326,9 @@ Each customer owns a completely isolated knowledge store:
 - Real-time opportunity monitoring
 - Email/Slack notification system
 - Mobile app (iOS/Android)
+- Internal readiness signals (team bandwidth, B&P load, staffing bench
+  depth) alongside today's solicitation-only signal set — design not yet
+  started, see `docs/architecture/internal-readiness-signals.md`
 
 ### Phase 3 — Market Expansion (Months 7–12)
 - State/local procurement portals
