@@ -16,6 +16,7 @@ from .endpoints import (
     past_performance,
     pir,
     research,
+    risk_register,
     subscriptions,
     teaming,
     tenants,
@@ -86,3 +87,6 @@ api_router.include_router(
 
 # Research — Executive Council report access
 api_router.include_router(research.router, prefix="/research", tags=["Research"])
+
+# Module — Risk Register & Continuous Risk Management Engine (CLD-RMP-0001)
+api_router.include_router(risk_register.router, prefix="/risk-register", tags=["Risk Register"])

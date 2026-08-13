@@ -559,6 +559,53 @@ class CIOSApiClient {
       `/winning-profile/solicitations/${solicitationId}/capture-package/publish-to-vault`);
     return data;
   }
+
+  // ── Risk Register / Continuous Risk Management Engine (CLD-RMP-0001) ────────
+
+  async getRiskRegisterDashboard() {
+    const { data } = await this.client.get("/risk-register/risks/dashboard");
+    return data;
+  }
+
+  async listRisks(params?: Record<string, unknown>) {
+    const { data } = await this.client.get("/risk-register/risks", { params });
+    return data;
+  }
+
+  async getRisk(id: string) {
+    const { data } = await this.client.get(`/risk-register/risks/${id}`);
+    return data;
+  }
+
+  async createRisk(payload: Record<string, unknown>) {
+    const { data } = await this.client.post("/risk-register/risks", payload);
+    return data;
+  }
+
+  async updateRisk(id: string, payload: Record<string, unknown>) {
+    const { data } = await this.client.patch(`/risk-register/risks/${id}`, payload);
+    return data;
+  }
+
+  async acceptRisk(id: string, payload: Record<string, unknown>) {
+    const { data } = await this.client.post(`/risk-register/risks/${id}/accept`, payload);
+    return data;
+  }
+
+  async closeRisk(id: string, payload: { closure_evidence: string }) {
+    const { data } = await this.client.post(`/risk-register/risks/${id}/close`, payload);
+    return data;
+  }
+
+  async convertRiskToProblem(id: string, payload: Record<string, unknown>) {
+    const { data } = await this.client.post(`/risk-register/risks/${id}/convert-to-problem`, payload);
+    return data;
+  }
+
+  async getRiskAuditLog(id: string, params?: Record<string, unknown>) {
+    const { data } = await this.client.get(`/risk-register/risks/${id}/audit-log`, { params });
+    return data;
+  }
 }
 
 export const api = new CIOSApiClient();

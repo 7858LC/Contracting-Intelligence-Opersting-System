@@ -10,7 +10,7 @@
  * testing. Each test seeds its own tenant/data via the `tenant` fixture, so
  * they don't depend on run order or shared state.
  */
-import { createOpportunity, expect, test } from "./fixtures";
+import { createOpportunity, createRisk, expect, test } from "./fixtures";
 
 test("Executive Dashboard renders a newly created opportunity instead of an empty state", async ({
   page,
@@ -29,6 +29,26 @@ test("Opportunities pipeline board places a new opportunity in a visible column,
   const opp = await createOpportunity(tenant, { title: `E2E Smoke — Pipeline ${Date.now()}` });
   await page.goto("/dashboard/opportunities");
   await expect(page.getByText(opp.title)).toBeVisible({ timeout: 10_000 });
+});
+
+test("Risk Register renders a newly identified risk instead of an empty state", async ({
+  page,
+  tenant,
+}) => {
+  const risk = await createRisk(tenant, { title: `E2E Smoke — Risk ${Date.now()}` });
+  await page.goto("/dashboard/risk-register");
+  await expect(page.getByText(risk.title)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText("No risks yet")).not.toBeVisible();
+});
+
+test("Risk detail page renders the risk statement for a newly identified risk", async ({
+  page,
+  tenant,
+}) => {
+  const risk = await createRisk(tenant, { title: `E2E Smoke — Risk Detail ${Date.now()}` });
+  await page.goto(`/dashboard/risk-register/${risk.id}`);
+  await expect(page.getByText(risk.title)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText("Analyze — Appendix C 5×5 Scoring")).toBeVisible();
 });
 
 test("Award Simulator's New Simulation form lists a newly created opportunity", async ({ page, tenant }) => {

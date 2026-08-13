@@ -70,6 +70,35 @@ export async function createOpportunity(
   return res.json();
 }
 
+export async function createRisk(
+  session: TenantSession,
+  overrides: { title?: string } = {}
+): Promise<{ id: string; title: string }> {
+  const res = await fetch(`${session.apiUrl}/risk-register/risks`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${session.accessToken}`,
+    },
+    body: JSON.stringify({
+      title: overrides.title ?? `E2E Smoke Risk ${Date.now()}`,
+      risk_statement:
+        "Given the E2E test environment is freshly seeded, there is a possibility that " +
+        "this risk record fails to render, which would result in an undetected regression.",
+      identified_by: "E2E Smoke Test",
+      source: "manual",
+      owner_name: "E2E Smoke Owner",
+      ipt_domain: "M&S",
+      primary_type: "technical_hardware",
+      enterprise_dimension: "technical_engineering",
+    }),
+  });
+  if (!res.ok) {
+    throw new Error(`Risk creation failed: ${res.status} ${await res.text()}`);
+  }
+  return res.json();
+}
+
 export const test = base.extend<{ tenant: TenantSession }>({
   tenant: async ({ page }, use) => {
     const session = await registerTenant();

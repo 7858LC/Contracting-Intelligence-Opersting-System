@@ -29,3 +29,13 @@ export type SearchResult = Schemas["SearchResultItem"];
 // Opportunity Intelligence
 export type Opportunity = Schemas["OpportunityResponse"];
 export type AnalyzeOpportunityResponse = Schemas["AnalyzeOpportunityResponse"];
+
+// Risk Register / Continuous Risk Management Engine (CLD-RMP-0001)
+export type RiskRecord = Schemas["RiskResponse"];
+export type RiskAuditLogEntry = Schemas["AuditLogEntryResponse"];
+export type RiskTopRiskItem = Schemas["TopRiskItem"];
+export type RiskDashboardStats =
+  Schemas["cios__api__v1__endpoints__risk_register__DashboardStats"];
+export type RiskPrimaryType = Schemas["RiskPrimaryType"];
+export type EnterpriseDimension = Schemas["EnterpriseDimension"];
+export type HandlingStrategy = Schemas["HandlingStrategy"];

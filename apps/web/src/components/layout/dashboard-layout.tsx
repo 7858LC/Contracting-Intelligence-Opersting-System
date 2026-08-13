@@ -16,6 +16,7 @@ import {
   Radio,
   Settings,
   Shield,
+  ShieldAlert,
   Target,
   Users,
 } from "lucide-react";
@@ -51,6 +52,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
   { href: "/dashboard/capabilities", label: "Capabilities & Gaps", icon: Brain, feature: Feature.Capabilities },
   { href: "/dashboard/teaming", label: "Teaming", icon: Users, feature: Feature.Teaming },
   { href: "/dashboard/competitors", label: "Competitors", icon: Building2, feature: Feature.Competitors },
+  { href: "/dashboard/risk-register", label: "Risk Register", icon: ShieldAlert, feature: Feature.RiskRegister },
   // Gated server-side by Tenant.is_council_member (403, not a tier feature),
   // so this stays visible for everyone — the page itself shows the
   // "Council access required" state for non-members.

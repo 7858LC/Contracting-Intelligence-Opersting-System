@@ -354,6 +354,154 @@ async def test_wph_capture_package_module_smoke(client: AsyncClient):
 
 
 @pytest.mark.anyio
+async def test_risk_register_module_smoke(client: AsyncClient):
+    """Module: Risk Register / CRM Engine (CLD-RMP-0001). Exercises the full
+    Identify -> Analyze -> Plan -> Control lifecycle: create rejects a
+    non-conforming risk statement (§4.1), scoring recomputes band/escalation
+    on write (Appendix C, §4.7), and accept/close/convert-to-problem are
+    admin-gated per §3.3's RACI."""
+    headers = await _register(client)
+
+    # §4.1 — an unfalsifiable risk statement is rejected, not silently scored.
+    bad = await client.post(
+        "/api/v1/risk-register/risks",
+        headers=headers,
+        json={
+            "title": "Bad statement",
+            "risk_statement": "The vendor might be late.",
+            "identified_by": "Smoke Tester",
+            "source": "manual",
+            "owner_name": "Smoke Owner",
+            "ipt_domain": "PP&C",
+            "primary_type": "schedule",
+            "enterprise_dimension": "programmatic_contractual",
+        },
+    )
+    assert bad.status_code == 422, bad.text
+
+    created = await client.post(
+        "/api/v1/risk-register/risks",
+        headers=headers,
+        json={
+            "title": "Docking interface qualification slip",
+            "risk_statement": (
+                "Given the docking interface standard is still in draft, there is a "
+                "possibility that qualification testing slips past PDR, which would "
+                "result in schedule impact to the certification baseline."
+            ),
+            "identified_by": "Smoke Tester",
+            "source": "engineering_analysis",
+            "owner_name": "Smoke Owner",
+            "ipt_domain": "M&S",
+            "primary_type": "technical_hardware",
+            "enterprise_dimension": "technical_engineering",
+            "cascade_flag": True,
+        },
+    )
+    assert created.status_code == 201, created.text
+    risk = created.json()
+    assert risk["risk_id"].startswith("RISK-R-")
+    assert risk["band"] == "watch"  # insufficient info to score yet
+    # cascade_flag alone triggers automatic escalation (§4.7), no discretion.
+    assert risk["requires_escalation"] is True
+    assert "cascade_cross_phase_implications" in risk["escalation_reasons"]
+    risk_id = risk["id"]
+
+    listed = await client.get("/api/v1/risk-register/risks", headers=headers)
+    assert listed.status_code == 200, listed.text
+    assert any(item["id"] == risk_id for item in listed.json()["items"])
+
+    # Analyze — a catastrophic safety consequence must land in Red regardless
+    # of the base 5x5 grid cell (Appendix C.3's safety-column override).
+    scored = await client.patch(
+        f"/api/v1/risk-register/risks/{risk_id}",
+        headers=headers,
+        json={
+            "likelihood": 1,
+            "consequence_safety": 5,
+            "consequence_technical": 2,
+            "consequence_cost": 1,
+            "consequence_schedule": 3,
+            "rationale": "Initial quantitative pass",
+        },
+    )
+    assert scored.status_code == 200, scored.text
+    scored_body = scored.json()
+    assert scored_body["band"] == "red"
+    assert scored_body["reported_consequence_category"] == "safety"
+    assert scored_body["score"] == 5  # likelihood 1 x reported consequence 5
+    assert len(scored_body["score_history"]) == 1
+    assert "safety_severity_4_or_5" in scored_body["escalation_reasons"]
+    assert "red_band" in scored_body["escalation_reasons"]
+    assert scored_body["is_top_risk"] is True
+
+    audit = await client.get(f"/api/v1/risk-register/risks/{risk_id}/audit-log", headers=headers)
+    assert audit.status_code == 200, audit.text
+    assert audit.json()["total"] >= 4  # one entry per changed analysis field
+
+    dashboard = await client.get("/api/v1/risk-register/risks/dashboard", headers=headers)
+    assert dashboard.status_code == 200, dashboard.text
+    dash_body = dashboard.json()
+    assert dash_body["band_counts"]["red"] >= 1
+    assert dash_body["escalation_count"] >= 1
+    assert any(t["id"] == risk_id for t in dash_body["top_risks"])
+
+    # Control — acceptance/closure require admin (RMO/PRB authority proxy),
+    # not just the risk owner.
+    accepted = await client.post(
+        f"/api/v1/risk-register/risks/{risk_id}/accept",
+        headers=headers,
+        json={
+            "accepted_by": "Program Director",
+            "acceptance_rationale": "Mitigation not cost-effective at this severity.",
+            "monitoring_trigger": "Re-open if qualification test fails.",
+            "reopen_condition": "Failed qualification test result.",
+        },
+    )
+    assert accepted.status_code == 200, accepted.text
+    assert accepted.json()["status"] == "accepted"
+
+    # A second risk, converted straight to a problem.
+    created2 = await client.post(
+        "/api/v1/risk-register/risks",
+        headers=headers,
+        json={
+            "title": "Supplier missed milestone",
+            "risk_statement": (
+                "Given the long-lead supplier's last delivery slipped, there is a "
+                "possibility that the next milestone is also missed, which would "
+                "result in a critical-path schedule impact."
+            ),
+            "identified_by": "Smoke Tester",
+            "source": "supplier_surveillance",
+            "owner_name": "Smoke Owner",
+            "ipt_domain": "PP&C",
+            "primary_type": "schedule",
+            "enterprise_dimension": "enterprise_integration",
+        },
+    )
+    assert created2.status_code == 201, created2.text
+    risk2_id = created2.json()["id"]
+    assert created2.json()["risk_id"] != risk["risk_id"]  # never reused (§5.2)
+
+    problem = await client.post(
+        f"/api/v1/risk-register/risks/{risk2_id}/convert-to-problem",
+        headers=headers,
+        json={
+            "problem_owner": "Program Director",
+            "corrective_action_plan": "Expedite via alternate qualified source.",
+        },
+    )
+    assert problem.status_code == 200, problem.text
+    assert problem.json()["is_problem"] is True
+    assert problem.json()["status"] == "problem"
+
+    dashboard2 = await client.get("/api/v1/risk-register/risks/dashboard", headers=headers)
+    assert dashboard2.json()["problem_count"] >= 1
+    assert dashboard2.json()["status_counts"]["problem"] >= 1
+
+
+@pytest.mark.anyio
 async def test_webhooks_module_smoke(client: AsyncClient):
     """Stripe isn't configured in the test environment — the route must fail
     clean (503) rather than 500 when it can't verify a signature it has no

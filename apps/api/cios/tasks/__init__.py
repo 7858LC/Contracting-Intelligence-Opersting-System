@@ -38,6 +38,7 @@ celery_app = Celery(
         "cios.tasks.pir",
         "cios.tasks.winning_profile",
         "cios.tasks.research",
+        "cios.tasks.risk_register",
     ],
 )
 
@@ -56,6 +57,7 @@ celery_app.conf.update(
         "cios.tasks.analysis.*": {"queue": "analysis"},
         "cios.tasks.email.*": {"queue": "email"},
         "cios.tasks.pir.*": {"queue": "pir_scan"},
+        "cios.tasks.risk_register.*": {"queue": "analysis"},
     },
     beat_schedule={
         "pir-daily-radar-scan": {
@@ -65,6 +67,11 @@ celery_app.conf.update(
         "quarterly-agency-intelligence-brief": {
             "task": "cios.tasks.research.generate_agency_intelligence_brief",
             "schedule": crontab(minute=0, hour=6, day_of_month=1, month_of_year="1,4,7,10"),
+        },
+        "risk-register-daily-staleness-sweep": {
+            "task": "cios.tasks.risk_register.sweep_stale_risks",
+            # every 24 hours — §4.4's 45-day threshold doesn't need finer granularity
+            "schedule": 86400,
         },
     },
     **(

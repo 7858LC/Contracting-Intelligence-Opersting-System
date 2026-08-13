@@ -20,6 +20,7 @@ export const Feature = {
   Competitors: "competitors",
   Capabilities: "capabilities",
   ExecutiveDashboard: "executive_dashboard",
+  RiskRegister: "risk_register",
 } as const;
 
 export type Feature = (typeof Feature)[keyof typeof Feature];
@@ -61,6 +62,7 @@ const TIER_FEATURES: Record<SubscriptionTier, Feature[]> = {
     Feature.Competitors,
     Feature.Capabilities,
     Feature.ExecutiveDashboard,
+    Feature.RiskRegister,
   ],
 };
 
