@@ -217,10 +217,10 @@ export default function HomePage() {
                 Start with CIOS™
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-5">
-                The flagship platform is in active pilot.
+                Early access is open.
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-8">
-                CIOS is currently in structured pilot with select government contracting organizations.
+                CIOS is accepting a small number of early-access partners among government contractors.
                 Early access participants work directly with our intelligence team to configure
                 the platform for their specific capture portfolio.
               </p>

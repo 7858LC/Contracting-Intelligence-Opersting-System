@@ -45,27 +45,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             UzimaAmka gives government contractors an unfair intelligence advantage — bid decisions,
             award simulation, competitive analysis, and knowledge management in one platform.
           </p>
-
-          {/* Testimonial */}
-          <div className="border border-white/10 rounded-xl p-5 bg-white/5 backdrop-blur-sm">
-            <p className="text-white/80 text-sm leading-relaxed italic mb-3">
-              &ldquo;We went from a 22% win rate to 41% in two quarters. UzimaAmka showed us exactly why we were losing.&rdquo;
-            </p>
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-primary/30 flex items-center justify-center text-xs font-bold text-primary">
-                MK
-              </div>
-              <div>
-                <div className="text-xs font-semibold text-white/90">Marcus K.</div>
-                <div className="text-xs text-white/50">VP Capture, Federal Systems Integrator</div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Stats row */}
         <div className="relative flex items-center gap-8 text-sm">
-          {[["41%", "avg win rate lift"], ["9+", "AI director agents"], ["SOC 2", "ready"]].map(([val, label]) => (
+          {[["FAR 15.305", "evaluation emulation"], ["Evidence", "on every recommendation"], ["Per-tenant", "data isolation"]].map(([val, label]) => (
             <div key={label}>
               <div className="font-bold text-white text-base">{val}</div>
               <div className="text-white/40 text-xs">{label}</div>
