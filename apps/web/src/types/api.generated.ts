@@ -2395,10 +2395,7 @@ export interface components {
         };
         /** Body_upload_document_api_v1_knowledge_vault_upload_post */
         Body_upload_document_api_v1_knowledge_vault_upload_post: {
-            /**
-             * File
-             * Format: binary
-             */
+            /** File */
             file: string;
             /**
              * Document Type
