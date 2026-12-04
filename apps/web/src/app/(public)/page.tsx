@@ -188,7 +188,7 @@ export default function HomePage() {
               wake it up.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Government contractors who have accepted a 22% win rate as inevitable. That is not
+              Government contractors who have accepted low win rates as inevitable. That is not
               a fixed condition. It is the result of operating without the right intelligence
               infrastructure.
             </p>
@@ -247,7 +247,7 @@ export default function HomePage() {
                 {[
                   "Direct configuration support from the intelligence team",
                   "Custom integration with your existing capture pipeline",
-                  "Dedicated onboarding across all six CIOS™ modules",
+                  "Dedicated onboarding across every CIOS™ module",
                   "Priority access to new module releases during pilot",
                   "No credit card required during the pilot period",
                   "Founding member pricing locked at close of pilot",
