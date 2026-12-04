@@ -169,7 +169,12 @@ class DemoProfile(_Strict):
     def _check_references_and_keys(self) -> DemoProfile:
         def dupes(values: list[str]) -> set[str]:
             seen: set[str] = set()
-            return {v for v in values if v in seen or seen.add(v)}
+            repeated: set[str] = set()
+            for v in values:
+                if v in seen:
+                    repeated.add(v)
+                seen.add(v)
+            return repeated
 
         checks = {
             "opportunities[].key": [o.key for o in self.opportunities],
