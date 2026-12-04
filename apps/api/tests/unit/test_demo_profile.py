@@ -35,10 +35,25 @@ def test_committed_sample_profile_is_valid() -> None:
     }
 
 
-def test_committed_sample_is_marked_fictional(raw: dict) -> None:
-    # This file is in a public repo: it must never look like a real company.
-    assert "FICTIONAL" in raw["tenant"]["name"]
-    assert raw["owner"]["email"].endswith("@example.com")
+COMMITTED = sorted((SAMPLE.parent).glob("*.json"))
+
+
+@pytest.mark.parametrize("path", COMMITTED, ids=lambda p: p.name)
+def test_every_committed_profile_is_valid_and_visibly_fictional(path: Path) -> None:
+    # These files are in a public repo: they must never look like, or be
+    # mistaken for, a real company, a real login, or a real solicitation.
+    profile = load_profile(path)
+    marker = ("(Demo)", "FICTIONAL")
+    assert any(m in profile.tenant.name for m in marker)
+    assert profile.tenant.slug.startswith("demo-")
+    domain = profile.owner.email.rsplit("@", 1)[1]
+    assert domain == "example.com" or domain.endswith(".example")
+    for c in profile.competitors:
+        assert any(m.lower() in c.company_name.lower() for m in ("(demo)", "fictional"))
+    for o in profile.opportunities:
+        assert o.solicitation_number.startswith(("DEMO-", "SAMPLE-"))
+    for p in profile.past_performance:
+        assert p.contract_number.startswith(("DEMO-", "SAMPLE-"))
 
 
 def test_unknown_key_is_rejected(raw: dict) -> None:
