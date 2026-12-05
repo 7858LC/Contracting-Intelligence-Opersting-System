@@ -4,7 +4,7 @@ import uuid
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 
 from cios.core.dependencies import DB, Auth
@@ -20,12 +20,28 @@ _create_rate_limit = Depends(
 )
 
 
+MAX_PROPOSAL_CHARS = 2_000_000
+
+
 class SimulationCreate(BaseModel):
     opportunity_id: uuid.UUID
     name: str = Field(..., min_length=1, max_length=256)
     evaluation_methodology: str = "BEST_VALUE_TRADEOFF"
     evaluation_factors: list[dict] = []
     proposal_content: dict[str, str] = {}
+
+    @field_validator("proposal_content")
+    @classmethod
+    def _bounded_proposal(cls, v: dict[str, str]) -> dict[str, str]:
+        # Far above the simulator's prompt budget (agents/proposal_budget.py
+        # cuts to that with a visible marker); this only rejects uploads too
+        # large to be a proposal before they reach the queue.
+        total = sum(len(text) for text in v.values())
+        if total > MAX_PROPOSAL_CHARS:
+            raise ValueError(
+                f"proposal_content is {total:,} characters; the limit is {MAX_PROPOSAL_CHARS:,}"
+            )
+        return v
 
 
 class DeletedResponse(BaseModel):
