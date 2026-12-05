@@ -38,7 +38,7 @@ class OpportunityCreate(BaseModel):
     contract_type: str | None = None
     estimated_value_min: float | None = None
     estimated_value_max: float | None = None
-    response_deadline: str | None = None
+    response_deadline: datetime | None = None
     evaluation_criteria: list[dict] = []
     key_requirements: list[dict] = []
     incumbent: str | None = None
@@ -65,7 +65,11 @@ class OpportunityResponse(BaseModel):
     bid_no_bid_recommendation: str | None
     proposal_readiness_score: float | None
     estimated_value_max: float | None
-    response_deadline: str | None
+    # datetime, not str: the column is DateTime(timezone=True), so a str
+    # annotation made FastAPI's response validation 500 the whole list for
+    # any opportunity that actually had a deadline (found by
+    # tests/integration/test_demo_seed.py — every real RFP has one).
+    response_deadline: datetime | None
     naics_codes: list
     set_aside_type: str | None
     incumbent: str | None
