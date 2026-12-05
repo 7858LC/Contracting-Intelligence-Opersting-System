@@ -77,3 +77,7 @@ logs/
 
 # Celery Beat local schedule state (dev/test runs)
 celerybeat-schedule*
+
+# Demo-tenant profiles built from a real company's data — never commit
+# (this repo is public). See apps/api/scripts/seed_demo_tenant.py.
+apps/api/scripts/demo_profiles/private/
