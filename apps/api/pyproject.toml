@@ -36,7 +36,7 @@ dependencies = [
     "stripe>=11.0.0",
 
     # Security
-    "python-jose[cryptography]>=3.3.0",
+    "PyJWT>=2.10.0",
     "passlib[bcrypt]>=1.7.4",
     # passlib 1.7.4 (unmaintained since 2020) crashes against bcrypt>=4.1 — its
     # backend self-test passes a >72-byte dummy secret to bcrypt.hashpw(), which
