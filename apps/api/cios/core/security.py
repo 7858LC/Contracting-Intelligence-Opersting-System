@@ -7,8 +7,8 @@ import os
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+import jwt
 from cryptography.fernet import Fernet
-from jose import JWTError, jwt
 from passlib.context import CryptContext
 
 from cios.config import settings
@@ -37,8 +37,12 @@ def create_refresh_token(payload: dict[str, Any]) -> str:
 
 def decode_token(token: str) -> dict[str, Any]:
     try:
+        # algorithms is pinned to the single configured HMAC algorithm, so a
+        # token signed with any other algorithm (including "none" or an
+        # asymmetric one) is rejected. PyJWT replaces python-jose, which had an
+        # unpatched HMAC key-confusion advisory (PYSEC-2026-4298).
         return jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
-    except JWTError as e:
+    except jwt.InvalidTokenError as e:
         raise ValueError(f"Invalid token: {e}") from e
 
 
