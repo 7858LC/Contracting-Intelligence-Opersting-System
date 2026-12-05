@@ -75,11 +75,24 @@ async def _fresh_connections_per_test():
     from cios.core.database import engine
     from cios.core.redis import redis_client
 
+    async def reset_redis() -> None:
+        # A test can run on a different loop from this fixture (anyio runs the
+        # fixture, pytest-asyncio's auto mode can run the test), and that loop
+        # may already be closed by teardown. Closing a socket bound to a closed
+        # loop raises "Event loop is closed"; those sockets can't be closed
+        # gracefully anyway, so drop them from the pool and let GC reap them.
+        try:
+            await redis_client.aclose()
+        except RuntimeError as exc:
+            if "Event loop is closed" not in str(exc):
+                raise
+            redis_client.connection_pool.reset()
+
     await engine.dispose()
-    await redis_client.aclose()
+    await reset_redis()
     yield
     await engine.dispose()
-    await redis_client.aclose()
+    await reset_redis()
 
 
 @pytest.fixture
