@@ -130,7 +130,7 @@ class OpportunitySpec(_Strict):
     # cios/procurement_rules/registry.py (the model's own "us_federal"
     # default is not one).
     procurement_rule_pack: str = Field(
-        default="us_federal_far", pattern=r"^us_federal_(far|dfars)$"
+        default="us_federal_far", pattern=r"^us_federal_(far|dfars|nasa)$"
     )
 
 
