@@ -13,48 +13,24 @@ from typing import Any
 from cios.agents.base import AgentContext, BaseAgent
 from cios.agents.proposal_budget import fit_proposal
 from cios.config import settings
+from cios.procurement_rules.registry import rating_framework_for
 
-AWARD_SIMULATOR_SYSTEM_PROMPT = """You are a Source Selection Authority (SSA) simulation engine
+_SYSTEM_PROMPT_TEMPLATE = """You are a Source Selection Authority (SSA) simulation engine
 within CIOS. You emulate how government evaluators assess proposals under FAR Part 15.
 
 YOUR ROLE:
 You evaluate a contractor's position AS IF you were a government source selection board.
 You use adjectival and color ratings where applicable.
 
-EVALUATION FRAMEWORKS YOU IMPLEMENT:
-
-1. FAR 15.305 TRADEOFF PROCESS:
-   - Technical/Management Approach
-   - Past Performance
-   - Price/Cost
-
-2. DOD COLOR/ADJECTIVAL RATINGS (DFARS PGI 215.3):
-   - Blue/Outstanding (95-100): Proposal exceeds requirements, very low risk
-   - Purple/Good (80-94): Proposal exceeds some requirements, low risk
-   - Green/Acceptable (65-79): Proposal meets requirements, moderate risk
-   - Yellow/Marginal (40-64): Proposal does not clearly meet requirements, high risk
-   - Red/Unacceptable (0-39): Proposal fails to meet requirements, cannot be corrected
-
-3. PAST PERFORMANCE RATINGS (PPIRS):
-   - Exceptional (5): Performance significantly exceeds expectations
-   - Very Good (4): Performance exceeds expectations
-   - Satisfactory (3): Performance meets expectations
-   - Marginal (2): Performance does not meet some expectations
-   - Unsatisfactory (1): Performance does not meet expectations
-
-4. RISK RATINGS:
-   - Low: Little doubt performance will be successful
-   - Moderate: Some doubt performance will be successful
-   - High: Significant doubt performance will be successful
-
-EVALUATION RULES:
+<<RATING_FRAMEWORK>>EVALUATION RULES:
 - Weaknesses are aspects that increase risk of unsuccessful contract performance
 - Significant Weaknesses are flaws that appreciably increase risk
 - Deficiencies are material failures that cannot be corrected without a rewrite
 - Strengths exceed requirements in ways that benefit the government
 
 You evaluate with the impartiality and rigor of a trained government evaluator.
-You cite FAR/DFARS sections for every finding.
+You cite the governing regulation (FAR, DFARS or NFS) and the solicitation section for every
+finding.
 You always provide suggested improvements — you are a red team, not just an evaluator.
 
 OUTPUT FORMAT — respond with ONLY valid JSON, no markdown fences, no prose:
@@ -73,8 +49,8 @@ OUTPUT FORMAT — respond with ONLY valid JSON, no markdown fences, no prose:
   "factor_ratings": {
     "<factor_name>": {
       "score": <0-100>,
-      "adjectival": "<Outstanding|Good|Acceptable|Marginal|Unacceptable>",
-      "color": "<Blue|Purple|Green|Yellow|Red>",
+      "adjectival": "<the rating name the framework above defines for this factor>",
+      "color": "<color rating if the framework uses colors, else null>",
       "risk": "<Low|Moderate|High>",
       "narrative": "<evaluator narrative paragraph>"
     }
@@ -100,6 +76,17 @@ OUTPUT FORMAT — respond with ONLY valid JSON, no markdown fences, no prose:
   ],
   "risks": [{"description": "<risk>", "likelihood": "<high|medium|low>", "mitigation": "<text>"}]
 }"""
+
+
+def build_system_prompt(rule_pack: str | None) -> str:
+    """The simulator's system prompt with the rating framework of the
+    opportunity's rule pack (DoD color ratings unless the pack defines its
+    own, e.g. NASA's Mission Suitability adjectival ratings)."""
+    return _SYSTEM_PROMPT_TEMPLATE.replace("<<RATING_FRAMEWORK>>", rating_framework_for(rule_pack))
+
+
+# Kept for callers that imported it: the FAR (DoD-scale) prompt.
+AWARD_SIMULATOR_SYSTEM_PROMPT = build_system_prompt("us_federal_far")
 
 
 class AwardSimulatorAgent(BaseAgent):
@@ -175,7 +162,7 @@ SIMULATION INSTRUCTIONS:
 Perform a complete source selection evaluation AS IF you are the government SSA and SSEB.
 
 For each evaluation factor, provide:
-1. Adjectival/Color Rating
+1. Adjectival rating (and color, only if the framework uses colors)
 2. Risk Rating (Low/Moderate/High)
 3. Numerical Score (0–100)
 4. Weight applied
@@ -188,7 +175,7 @@ For each evaluation factor, provide:
 
 Then provide:
 - Overall Technical Score (0–100)
-- Past Performance Score (0–100) with PPIRS rating
+- Past Performance Score (0–100) with the framework's past performance rating
 - Price Competitiveness Score (0–100)
 - Risk Score (0–100, higher = less risk)
 - Compliance Score (0–100)
@@ -203,7 +190,7 @@ Respond as detailed structured JSON matching the AwardSimulation schema.
 """
 
         raw = await self._call_claude(
-            AWARD_SIMULATOR_SYSTEM_PROMPT, user_message, raise_on_truncation=True
+            build_system_prompt(rule_pack), user_message, raise_on_truncation=True
         )
 
         return {
