@@ -1,0 +1,207 @@
+{
+  "tenant": {
+    "name": "Meridian Ridge Systems (FICTIONAL SAMPLE)",
+    "slug": "demo-meridian-ridge-sample",
+    "plan": "growth",
+    "naics_codes": [
+      "541512",
+      "541519"
+    ],
+    "small_business_designations": [
+      "SB"
+    ],
+    "annual_revenue_band": "25M-50M",
+    "employee_count_band": "100-249"
+  },
+  "owner": {
+    "email": "demo-owner@example.com",
+    "full_name": "Sample Demo Owner"
+  },
+  "capabilities": [
+    {
+      "name": "Cloud migration and modernization",
+      "category": "technical",
+      "description": "Rehosting and replatforming legacy workloads to FedRAMP-authorized commercial cloud.",
+      "proficiency_level": 4,
+      "maturity_level": "established",
+      "naics_codes": [
+        "541512"
+      ],
+      "tools_and_technologies": [
+        "AWS GovCloud",
+        "Terraform",
+        "Kubernetes"
+      ],
+      "team_members_count": 38
+    },
+    {
+      "name": "Security operations center (SOC) services",
+      "category": "technical",
+      "description": "24x7 monitoring, incident response, and continuous ATO support.",
+      "proficiency_level": 3,
+      "maturity_level": "developing",
+      "naics_codes": [
+        "541519"
+      ],
+      "tools_and_technologies": [
+        "Splunk",
+        "Microsoft Sentinel"
+      ],
+      "team_members_count": 14
+    }
+  ],
+  "past_performance": [
+    {
+      "contract_number": "SAMPLE-PP-0001",
+      "contract_title": "Sample Agency Cloud Hosting and O&M (fictional)",
+      "customer_name": "Sample Civilian Agency (fictional)",
+      "contract_type": "FFP",
+      "contract_value": 18500000,
+      "period_start": "2021-10",
+      "period_end": "2025-09",
+      "scope_of_work": "Migrated 62 applications to commercial cloud and operated them under a 99.9% availability SLA.",
+      "key_accomplishments": [
+        "62 applications migrated with zero unplanned outages"
+      ],
+      "outcomes": [
+        "Hosting cost reduced 31% year over year"
+      ],
+      "cpars_rating": "Very Good",
+      "naics_codes": [
+        "541512"
+      ],
+      "prime_or_sub": "prime"
+    },
+    {
+      "contract_number": "SAMPLE-PP-0002",
+      "contract_title": "Sample Agency SOC Support (fictional)",
+      "customer_name": "Sample Defense Office (fictional)",
+      "contract_type": "T&M",
+      "contract_value": 4200000,
+      "period_start": "2023-01",
+      "period_end": "2025-12",
+      "scope_of_work": "Tier 1 and 2 SOC analysts supporting a prime contractor.",
+      "cpars_rating": "Satisfactory",
+      "naics_codes": [
+        "541519"
+      ],
+      "prime_or_sub": "sub"
+    }
+  ],
+  "competitors": [
+    {
+      "company_name": "Incumbent Example Corp (fictional)",
+      "naics_codes": [
+        "541512"
+      ],
+      "capabilities_summary": "Long-tenured incumbent on the sample recompete.",
+      "known_strengths": [
+        "Incumbency",
+        "Cleared staff on site"
+      ],
+      "known_weaknesses": [
+        "Two late deliverables noted in the last option year"
+      ],
+      "threat_level": "high"
+    },
+    {
+      "company_name": "Challenger Example LLC (fictional)",
+      "naics_codes": [
+        "541519"
+      ],
+      "known_strengths": [
+        "Aggressive pricing"
+      ],
+      "threat_level": "medium"
+    }
+  ],
+  "opportunities": [
+    {
+      "key": "recompete",
+      "solicitation_number": "SAMPLE-RFP-0001",
+      "title": "Sample Enterprise Cloud Operations Recompete (fictional)",
+      "description": "Fictional recompete for cloud hosting, O&M and modernization of a mid-size civilian agency portfolio.",
+      "agency": "Sample Civilian Agency (fictional)",
+      "naics_codes": [
+        "541512"
+      ],
+      "psc_codes": [
+        "DA01"
+      ],
+      "set_aside_type": "Small Business Set-Aside",
+      "solicitation_type": "RFP",
+      "contract_type": "IDIQ",
+      "estimated_value_min": 30000000,
+      "estimated_value_max": 45000000,
+      "posted_at": "2026-11-02T00:00:00Z",
+      "response_deadline": "2027-01-15T22:00:00Z",
+      "source": "manual",
+      "incumbent": "Incumbent Example Corp (fictional)",
+      "evaluation_criteria": [
+        {
+          "factor": "Technical approach",
+          "relative_importance": "most important"
+        },
+        {
+          "factor": "Management approach"
+        },
+        {
+          "factor": "Past performance"
+        },
+        {
+          "factor": "Price"
+        }
+      ],
+      "pipeline_stage": "qualifying"
+    },
+    {
+      "key": "soc",
+      "solicitation_number": "SAMPLE-RFQ-0002",
+      "title": "Sample SOC Modernization BPA Call (fictional)",
+      "agency": "Sample Defense Office (fictional)",
+      "naics_codes": [
+        "541519"
+      ],
+      "solicitation_type": "RFQ",
+      "estimated_value_max": 9000000,
+      "source": "manual",
+      "pipeline_stage": "tracking"
+    }
+  ],
+  "bid_decisions": [
+    {
+      "opportunity_key": "recompete"
+    }
+  ],
+  "simulations": [
+    {
+      "opportunity_key": "recompete",
+      "name": "Recompete red team v1 (sample)",
+      "evaluation_methodology": "BEST_VALUE_TRADEOFF",
+      "evaluation_factors": [
+        {
+          "name": "Technical approach",
+          "weight": 0.4
+        },
+        {
+          "name": "Management approach",
+          "weight": 0.2
+        },
+        {
+          "name": "Past performance",
+          "weight": 0.2
+        },
+        {
+          "name": "Price",
+          "weight": 0.2
+        }
+      ],
+      "proposal_content": {
+        "technical": "Phased transition in 60 days, then a modernization roadmap retiring 40% of legacy servers in year one.",
+        "management": "Single program manager with a dedicated transition lead; weekly COR reviews.",
+        "past_performance": "SAMPLE-PP-0001 (prime, Very Good) and SAMPLE-PP-0002 (sub, Satisfactory).",
+        "price": "$36.8M over five years, fully burdened."
+      }
+    }
+  ]
+}

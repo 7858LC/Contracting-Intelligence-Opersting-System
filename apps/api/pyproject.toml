@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     # Web framework
-    "fastapi[standard]>=0.115.0",
+    "fastapi[standard]>=0.115.0,<0.140",
     "uvicorn[standard]>=0.30.0",
     "pydantic>=2.8.0",
     "pydantic-settings>=2.4.0",

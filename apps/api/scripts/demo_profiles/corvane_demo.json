@@ -1,0 +1,344 @@
+{
+  "tenant": {
+    "name": "Corvane Aerospace Engineering (Demo)",
+    "slug": "demo-corvane",
+    "plan": "growth",
+    "naics_codes": ["541330", "541715", "541512"],
+    "small_business_designations": ["SB"],
+    "annual_revenue_band": "50M-100M",
+    "employee_count_band": "250-499"
+  },
+  "owner": {
+    "email": "demo@corvane.example",
+    "full_name": "Dana Whitlock (Demo)"
+  },
+  "capabilities": [
+    {
+      "name": "Safety and mission assurance (S&MA)",
+      "category": "technical",
+      "description": "Hazard analysis, FMEA/FMECA, fault tree analysis, and safety review board support for crewed and uncrewed flight hardware.",
+      "proficiency_level": 5,
+      "maturity_level": "established",
+      "naics_codes": ["541330"],
+      "tools_and_technologies": ["Relex/Windchill Quality", "CAFTA", "Hazard tracking systems"],
+      "team_members_count": 64,
+      "last_demonstrated": "2026"
+    },
+    {
+      "name": "Reliability, maintainability and availability (RMA) engineering",
+      "category": "technical",
+      "description": "Reliability prediction, Weibull analysis, and maintainability allocation for ground and flight systems.",
+      "proficiency_level": 4,
+      "maturity_level": "established",
+      "naics_codes": ["541330"],
+      "tools_and_technologies": ["ReliaSoft", "Python reliability tooling"],
+      "team_members_count": 22,
+      "last_demonstrated": "2026"
+    },
+    {
+      "name": "Continuous risk management",
+      "category": "management",
+      "description": "Program risk boards, risk register operations, and 5x5 likelihood/consequence scoring for program offices.",
+      "proficiency_level": 4,
+      "maturity_level": "established",
+      "naics_codes": ["541330", "541611"],
+      "tools_and_technologies": ["Active Risk Manager", "Custom risk registers"],
+      "team_members_count": 12,
+      "last_demonstrated": "2025"
+    },
+    {
+      "name": "Systems engineering and integration (SE&I)",
+      "category": "technical",
+      "description": "Requirements management, interface control, and verification planning for launch vehicle subsystems.",
+      "proficiency_level": 3,
+      "maturity_level": "developing",
+      "naics_codes": ["541330"],
+      "tools_and_technologies": ["DOORS Next", "Cameo Systems Modeler (MBSE)"],
+      "team_members_count": 31,
+      "last_demonstrated": "2025"
+    },
+    {
+      "name": "Structural and thermal analysis",
+      "category": "technical",
+      "description": "Finite element structural, fatigue and thermal analysis for flight and ground support equipment.",
+      "proficiency_level": 4,
+      "maturity_level": "established",
+      "naics_codes": ["541330", "541715"],
+      "tools_and_technologies": ["NASTRAN", "ANSYS", "Thermal Desktop"],
+      "team_members_count": 18,
+      "last_demonstrated": "2026"
+    },
+    {
+      "name": "Cybersecurity compliance (CMMC / NIST SP 800-171)",
+      "category": "compliance",
+      "description": "Internal compliance program only. Self-assessed against NIST SP 800-171; no third-party CMMC Level 2 certification yet.",
+      "proficiency_level": 2,
+      "maturity_level": "emerging",
+      "naics_codes": ["541512"],
+      "team_members_count": 3
+    }
+  ],
+  "past_performance": [
+    {
+      "contract_number": "DEMO-PP-2021-014",
+      "contract_title": "Flight Hardware Safety and Mission Assurance Support (demo)",
+      "customer_name": "NASA field center S&MA directorate (demo scenario)",
+      "customer_agency": "NASA",
+      "contract_type": "CPFF",
+      "contract_value": 38500000,
+      "period_start": "2021-04",
+      "period_end": "2026-03",
+      "scope_of_work": "Prime contractor for hazard analysis, FMEA/CIL and safety review board support across four flight projects.",
+      "key_accomplishments": [
+        "Closed 412 hazard reports ahead of two flight readiness reviews",
+        "Built the center's first FMEA/CIL traceability database"
+      ],
+      "outcomes": ["Zero safety-related launch delays attributable to analysis backlog"],
+      "cpars_rating": "Exceptional",
+      "naics_codes": ["541330"],
+      "prime_or_sub": "prime"
+    },
+    {
+      "contract_number": "DEMO-PP-2022-031",
+      "contract_title": "Ground Systems Reliability Engineering (demo)",
+      "customer_name": "Space launch ground systems program office (demo scenario)",
+      "customer_agency": "NASA",
+      "contract_type": "FFP",
+      "contract_value": 12200000,
+      "period_start": "2022-10",
+      "period_end": "2025-09",
+      "scope_of_work": "Reliability predictions and availability modeling for ground support equipment.",
+      "key_accomplishments": ["Availability model adopted as the program's baseline"],
+      "outcomes": ["Raised predicted ground system availability from 0.91 to 0.96"],
+      "cpars_rating": "Very Good",
+      "naics_codes": ["541330"],
+      "prime_or_sub": "prime"
+    },
+    {
+      "contract_number": "DEMO-PP-2023-007",
+      "contract_title": "Launch Vehicle Risk Management Support (demo)",
+      "customer_name": "Space systems program office (demo scenario)",
+      "customer_agency": "Department of the Air Force",
+      "contract_type": "T&M",
+      "contract_value": 6800000,
+      "period_start": "2023-01",
+      "period_end": "2025-12",
+      "scope_of_work": "Subcontractor running the program risk board and risk register for a launch vehicle program.",
+      "challenges_overcome": ["Recovered a 9-month risk register backlog inherited from the prior contractor"],
+      "cpars_rating": "Very Good",
+      "naics_codes": ["541330"],
+      "prime_or_sub": "sub",
+      "teaming_partners": ["Northfall Engineering Group (Demo)"]
+    },
+    {
+      "contract_number": "DEMO-PP-2020-022",
+      "contract_title": "Test Stand Structural Analysis (demo)",
+      "customer_name": "Propulsion test facility (demo scenario)",
+      "customer_agency": "NASA",
+      "contract_type": "FFP",
+      "contract_value": 3900000,
+      "period_start": "2020-06",
+      "period_end": "2023-05",
+      "scope_of_work": "Structural and fatigue analysis of test stand modifications.",
+      "challenges_overcome": ["Two analysis deliverables slipped 6 weeks after a late design change"],
+      "cpars_rating": "Satisfactory",
+      "naics_codes": ["541330"],
+      "prime_or_sub": "prime"
+    },
+    {
+      "contract_number": "DEMO-PP-2024-003",
+      "contract_title": "MBSE Pilot for Avionics Interfaces (demo)",
+      "customer_name": "Avionics integration lab (demo scenario)",
+      "customer_agency": "NASA",
+      "contract_type": "FFP",
+      "contract_value": 1400000,
+      "period_start": "2024-02",
+      "period_end": "2025-01",
+      "scope_of_work": "Pilot converting interface control documents into a SysML model.",
+      "outcomes": ["Model reduced interface discrepancy review time by 40%"],
+      "cpars_rating": "Very Good",
+      "naics_codes": ["541330"],
+      "prime_or_sub": "prime"
+    }
+  ],
+  "competitors": [
+    {
+      "company_name": "Bellwater Technical Services (Demo)",
+      "naics_codes": ["541330"],
+      "capabilities_summary": "Eight-year incumbent on the S&MA support recompete; strong institutional knowledge.",
+      "known_strengths": ["Incumbency and on-site staff", "Deep hazard-report history with the customer"],
+      "known_weaknesses": ["Key personnel turnover in the last option year", "Customer feedback on slow FMEA updates"],
+      "annual_contract_volume": 95000000,
+      "pricing_tendency": "moderate",
+      "threat_level": "high",
+      "socioeconomic_statuses": ["SB"]
+    },
+    {
+      "company_name": "Northfall Engineering Group (Demo)",
+      "naics_codes": ["541330", "541715"],
+      "capabilities_summary": "Mid-tier engineering prime and Corvane's teaming partner on launch risk work.",
+      "known_strengths": ["Large SE&I bench", "Air Force launch program relationships"],
+      "known_weaknesses": ["Thin S&MA depth"],
+      "annual_contract_volume": 420000000,
+      "pricing_tendency": "premium",
+      "threat_level": "medium"
+    },
+    {
+      "company_name": "Quillon Federal (Demo)",
+      "naics_codes": ["541330", "541512"],
+      "capabilities_summary": "Price-aggressive small business expanding from IT into engineering support.",
+      "known_strengths": ["Low indirect rates"],
+      "known_weaknesses": ["Little flight-hardware safety past performance"],
+      "annual_contract_volume": 60000000,
+      "pricing_tendency": "aggressive",
+      "threat_level": "medium",
+      "socioeconomic_statuses": ["SB", "8(a)"]
+    },
+    {
+      "company_name": "Arcstone Defense Systems (Demo)",
+      "naics_codes": ["541330", "541715", "336414"],
+      "capabilities_summary": "Large prime with full launch vehicle SE&I capability.",
+      "known_strengths": ["Scale", "Existing SE&I contract vehicles", "CMMC Level 2 certified"],
+      "known_weaknesses": ["Higher rates"],
+      "annual_contract_volume": 2100000000,
+      "pricing_tendency": "premium",
+      "threat_level": "high"
+    }
+  ],
+  "opportunities": [
+    {
+      "key": "sma-recompete",
+      "solicitation_number": "DEMO-NASA-SMA-27-001",
+      "title": "Safety, Reliability and Mission Assurance Engineering Support Services (demo scenario)",
+      "description": "Recompete of S&MA engineering support: hazard analysis, FMEA/CIL, reliability engineering and safety review board support for flight and ground projects. Demo scenario, not a real solicitation.",
+      "agency": "NASA",
+      "sub_agency": "Field center S&MA directorate (demo scenario)",
+      "naics_codes": ["541330"],
+      "psc_codes": ["R425"],
+      "set_aside_type": "Total Small Business Set-Aside",
+      "solicitation_type": "RFP",
+      "contract_type": "IDIQ, cost-plus-fixed-fee task orders",
+      "estimated_value_min": 45000000,
+      "estimated_value_max": 60000000,
+      "posted_at": "2026-11-18T00:00:00Z",
+      "response_deadline": "2027-01-22T21:00:00Z",
+      "source": "manual",
+      "incumbent": "Bellwater Technical Services (Demo)",
+      "evaluation_criteria": [
+        {"factor": "Mission suitability (technical and management approach, key personnel)", "relative_importance": "most important"},
+        {"factor": "Past performance", "relative_importance": "approximately equal to mission suitability"},
+        {"factor": "Cost/price", "relative_importance": "less important than the non-cost factors combined"}
+      ],
+      "key_requirements": [
+        {"requirement": "Key personnel: S&MA lead with 10+ years of flight hardware safety experience"},
+        {"requirement": "30-day phase-in with no lapse in safety review board support"},
+        {"requirement": "Hazard reports and FMEA/CIL maintained to the customer's safety standard"}
+      ],
+      "anticipated_competitors": ["Bellwater Technical Services (Demo)", "Quillon Federal (Demo)"],
+      "pipeline_stage": "capture"
+    },
+    {
+      "key": "launch-sei",
+      "solicitation_number": "DEMO-USAF-SEI-27-004",
+      "title": "Launch Vehicle Systems Engineering and Integration Support (demo scenario)",
+      "description": "Full and open competition for SE&I, requirements management and MBSE support to a launch program office. CMMC Level 2 required at award. Demo scenario, not a real solicitation.",
+      "agency": "Department of the Air Force",
+      "sub_agency": "Space systems program office (demo scenario)",
+      "naics_codes": ["541330"],
+      "psc_codes": ["R425", "AC13"],
+      "set_aside_type": "None (full and open)",
+      "solicitation_type": "RFP",
+      "contract_type": "Cost-plus-award-fee",
+      "estimated_value_min": 120000000,
+      "estimated_value_max": 180000000,
+      "posted_at": "2026-11-05T00:00:00Z",
+      "response_deadline": "2027-02-26T21:00:00Z",
+      "source": "manual",
+      "evaluation_criteria": [
+        {"factor": "Technical (SE&I approach, MBSE maturity)", "relative_importance": "most important"},
+        {"factor": "Past performance", "relative_importance": "second"},
+        {"factor": "Cost", "relative_importance": "third"}
+      ],
+      "key_requirements": [
+        {"requirement": "CMMC Level 2 certification at time of award"},
+        {"requirement": "Demonstrated SE&I on a launch vehicle program as prime"}
+      ],
+      "anticipated_competitors": ["Arcstone Defense Systems (Demo)", "Northfall Engineering Group (Demo)"],
+      "procurement_rule_pack": "us_federal_dfars",
+      "pipeline_stage": "qualifying"
+    },
+    {
+      "key": "test-instrumentation",
+      "solicitation_number": "DEMO-USAF-TST-27-009",
+      "title": "Ground Test Facility Instrumentation Modernization (demo scenario)",
+      "description": "8(a) set-aside for instrumentation and data acquisition modernization at a ground test facility. Demo scenario, not a real solicitation.",
+      "agency": "Department of the Air Force",
+      "sub_agency": "Ground test complex (demo scenario)",
+      "naics_codes": ["541330"],
+      "psc_codes": ["J066"],
+      "set_aside_type": "8(a) Set-Aside",
+      "solicitation_type": "RFP",
+      "contract_type": "FFP",
+      "estimated_value_max": 14000000,
+      "posted_at": "2026-11-25T00:00:00Z",
+      "response_deadline": "2027-01-08T21:00:00Z",
+      "source": "manual",
+      "procurement_rule_pack": "us_federal_dfars",
+      "pipeline_stage": "qualifying"
+    },
+    {
+      "key": "engineering-data",
+      "solicitation_number": "DEMO-NASA-EDM-27-002",
+      "title": "Engineering Data Management and Configuration Control Services (demo scenario)",
+      "description": "Sources sought for engineering data management and configuration control with NIST SP 800-171 compliance. Demo scenario, not a real solicitation.",
+      "agency": "NASA",
+      "naics_codes": ["541512", "541330"],
+      "set_aside_type": "Anticipated small business set-aside",
+      "solicitation_type": "Sources Sought",
+      "estimated_value_max": 22000000,
+      "posted_at": "2026-12-01T00:00:00Z",
+      "response_deadline": "2027-01-05T21:00:00Z",
+      "source": "manual",
+      "pipeline_stage": "tracking"
+    }
+  ],
+  "bid_decisions": [
+    {"opportunity_key": "sma-recompete"},
+    {"opportunity_key": "launch-sei"},
+    {"opportunity_key": "test-instrumentation"}
+  ],
+  "simulations": [
+    {
+      "opportunity_key": "sma-recompete",
+      "name": "S&MA recompete: pink team draft (v1)",
+      "evaluation_methodology": "BEST_VALUE_TRADEOFF",
+      "evaluation_factors": [
+        {"name": "Mission suitability", "weight": 0.45},
+        {"name": "Past performance", "weight": 0.35},
+        {"name": "Cost/price", "weight": 0.2}
+      ],
+      "proposal_content": {
+        "technical": "Corvane will provide experienced safety and reliability engineers to support the S&MA directorate. Our team uses industry best practices for hazard analysis and FMEA. We are committed to quality and will work closely with the customer to meet all requirements. We have supported many NASA projects and understand the mission.",
+        "management": "A program manager will oversee the contract. We will hire staff as needed after award and use our corporate processes for quality.",
+        "past_performance": "Corvane has performed safety and reliability work for NASA and the Air Force over the past several years with good ratings.",
+        "price": "$52.4M over five years (base plus four options)."
+      }
+    },
+    {
+      "opportunity_key": "sma-recompete",
+      "name": "S&MA recompete: red team revision (v2)",
+      "evaluation_methodology": "BEST_VALUE_TRADEOFF",
+      "evaluation_factors": [
+        {"name": "Mission suitability", "weight": 0.45},
+        {"name": "Past performance", "weight": 0.35},
+        {"name": "Cost/price", "weight": 0.2}
+      ],
+      "proposal_content": {
+        "technical": "Corvane delivers hazard analysis, FMEA/CIL and reliability engineering to the directorate's safety standard from day one. We bring the FMEA/CIL traceability database we built under DEMO-PP-2021-014, which closed 412 hazard reports ahead of two flight readiness reviews. Each task order is staffed against a published hazard-report burn-down, and FMEA updates are turned within 10 business days of a design change, directly addressing the backlog risk on the current effort.",
+        "management": "Named S&MA lead with 14 years of flight hardware safety experience; 85% of proposed staff hold signed letters of commitment. 30-day phase-in with parallel safety review board coverage from day one, so there is no lapse in board support.",
+        "past_performance": "DEMO-PP-2021-014: prime, $38.5M, S&MA for four flight projects, CPARS Exceptional. DEMO-PP-2022-031: prime, $12.2M, ground reliability, Very Good. DEMO-PP-2023-007: sub, launch risk board, Very Good.",
+        "price": "$49.8M over five years (base plus four options), with an 8% lower burdened rate than v1 from a revised fringe pool."
+      }
+    }
+  ]
+}
