@@ -11,6 +11,7 @@ decision), and DoD Source Selection Procedures.
 from typing import Any
 
 from cios.agents.base import AgentContext, BaseAgent
+from cios.agents.proposal_budget import fit_proposal
 from cios.config import settings
 
 AWARD_SIMULATOR_SYSTEM_PROMPT = """You are a Source Selection Authority (SSA) simulation engine
@@ -116,6 +117,12 @@ class AwardSimulatorAgent(BaseAgent):
         rule_pack: str = context.rule_pack
 
         evidence_block = self._build_evidence_block(knowledge_context[:8])
+        proposal, proposal_coverage = fit_proposal(
+            proposal_content, settings.simulator_proposal_char_budget
+        )
+
+        def volume(name: str) -> str:
+            return proposal[name] or "Not provided"
 
         eval_factors_block = (
             "\n".join(
@@ -149,10 +156,18 @@ OFFEROR PROFILE (from Knowledge Vault):
 {evidence_block}
 
 PROPOSAL CONTENT PROVIDED:
-Technical Volume: {(proposal_content.get("technical") or "Not provided")[:1000]}
-Management Volume: {(proposal_content.get("management") or "Not provided")[:500]}
-Past Performance: {(proposal_content.get("past_performance") or "Not provided")[:500]}
-Price: {proposal_content.get("price", "Not provided")}
+=== TECHNICAL VOLUME ===
+{volume("technical")}
+
+=== MANAGEMENT VOLUME ===
+{volume("management")}
+
+=== PAST PERFORMANCE VOLUME ===
+{volume("past_performance")}
+
+=== PRICE VOLUME ===
+{volume("price")}
+=== END OF PROPOSAL ===
 
 ---
 
@@ -193,6 +208,7 @@ Respond as detailed structured JSON matching the AwardSimulation schema.
 
         return {
             "simulation": raw,
+            "proposal_coverage": proposal_coverage,
             "opportunity_title": opportunity_data.get("title"),
             "evaluation_methodology": evaluation_methodology,
             "rule_pack": rule_pack,

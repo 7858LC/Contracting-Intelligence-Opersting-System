@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     anthropic_model_ceo: str = "claude-opus-4-8"
     anthropic_model_director: str = "claude-sonnet-4-6"
     anthropic_model_analyst: str = "claude-haiku-4-5-20251001"
+    # Characters of proposal text the Award Simulator sends to the model,
+    # shared across the technical, management, past-performance and price
+    # volumes (cios/agents/proposal_budget.py). ~240K characters is about 60K
+    # input tokens: whole real proposal volumes, well inside the model's
+    # context window, leaving room for the 16K-token response.
+    simulator_proposal_char_budget: int = 240_000
 
     # Auth
     supabase_url: str = ""

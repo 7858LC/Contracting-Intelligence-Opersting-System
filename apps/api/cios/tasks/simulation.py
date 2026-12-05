@@ -204,6 +204,10 @@ async def _run_simulation_async(
             sim.rule_citations = parsed.get("rule_citations", [])
             sim.evidence = {
                 "factor_ratings": parsed.get("factor_ratings", {}),
+                # How much of each proposal volume the model actually read
+                # (agents/proposal_budget.py) -- so a score is never presented
+                # as an evaluation of text the simulator never saw.
+                "proposal_coverage": raw_result.get("proposal_coverage"),
                 "agent_run_id": output.get("run_id"),
                 "duration_ms": output.get("duration_ms"),
             }
