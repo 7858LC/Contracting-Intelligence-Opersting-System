@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     # Web framework
-    "fastapi[standard]>=0.115.0,<0.140",
+    "fastapi[standard]>=0.115.0",
     "uvicorn[standard]>=0.30.0",
     "pydantic>=2.8.0",
     "pydantic-settings>=2.4.0",
@@ -62,10 +62,10 @@ dependencies = [
     "tiktoken>=0.7.0",
 
     # Observability
-    "opentelemetry-api>=1.27.0",
-    "opentelemetry-sdk>=1.27.0",
-    "opentelemetry-instrumentation-fastapi>=0.48b0",
-    "opentelemetry-exporter-otlp>=1.27.0",
+    "opentelemetry-api>=1.46.1",
+    "opentelemetry-sdk>=1.46.1",
+    "opentelemetry-instrumentation-fastapi>=0.67b1",
+    "opentelemetry-exporter-otlp>=1.46.1",
     "structlog>=24.4.0",
     "sentry-sdk[fastapi]>=2.14.0",
 
